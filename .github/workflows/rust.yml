@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Build
+        working-directory: windows
+        run: cargo build --profile production -p wow-turbo-dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wow_turbo
+          path: windows/target/i686-pc-windows-msvc/production/wow_turbo.dll
