@@ -342,8 +342,4 @@ fn attach_process(instance: *mut c_void) {
     // Two guarded branches inside the file resolver, opened at attach so the
     // check they gate runs for every lookup the client makes afterwards.
     
-    // fmod is a separate, packed module (not Wow.exe), so it gets its own install
-    // path: hook its FSOUND_Init export now so the mixer reimpl patches in once,
-    // right after sound init — no per-frame/per-call poll.
-    fmod::install_init_hook();
 }
