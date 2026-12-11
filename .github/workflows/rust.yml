@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+env:
+  RUSTFLAGS: -C target-cpu=haswell -C target-feature=-crt-static -C relocation-model=dynamic-no-pic -C force-frame-pointers=no -C link-arg=/ignore:4099
 jobs:
   build:
     runs-on: windows-latest
@@ -13,8 +15,12 @@ jobs:
           arch: x86
       - name: Build
         working-directory: windows
-        run: cargo build --profile production -p wow-turbo-dll
+        run: cargo build --profile production --target i686-pc-windows-msvc -p wow-turbo-dll
+      - name: Locate DLL
+        shell: bash
+        run: find windows/target -name wow_turbo.dll
       - uses: actions/upload-artifact@v4
         with:
           name: wow_turbo
           path: windows/target/i686-pc-windows-msvc/production/wow_turbo.dll
+          if-no-files-found: error
